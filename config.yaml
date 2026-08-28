@@ -1,0 +1,894 @@
+model:
+  name: Enterprise AI Assurance Opportunity Model
+  version: 0.2.0
+  layers_implemented:
+  - monte_carlo
+  - sensitivity
+  n_simulations: 10000
+  random_seed: 42
+  distribution: beta_pert
+  pert_lambda: 4
+  niche_error_correlation: 0.5
+  notes:
+  - Scores on 0-100 per factor; composite = sum(weight * factor), also 0-100.
+  - Modes rescaled from the Aug 2026 market study point table.
+  - 'CORRECTION: multilingual_assurance sums to 67 study points, not the 77 printed in the report table.'
+  - 'Spreads are asymmetric-conservative: downside wider than upside.'
+  - Estimation error is correlated WITHIN a niche at rho=0.5 (Gaussian copula); cross-niche factor correlation is
+    not modelled — it largely cancels in rankings.
+weights:
+  demand_growth: 0.15
+  regulatory_urgency: 0.15
+  customer_pain: 0.15
+  willingness_to_pay: 0.15
+  competitive_whitespace: 0.1
+  technical_feasibility: 0.1
+  recurring_revenue: 0.05
+  speed_to_revenue: 0.05
+  data_availability: 0.05
+  founder_market_fit: 0.05
+scenarios:
+  enabled: false
+  priors:
+    conservative: 0.25
+    base: 0.55
+    accelerated: 0.2
+  offsets: {}
+  indicators: {}
+niches:
+  data_quality_rag:
+    label: Data-quality assurance for AI/RAG
+    factors:
+      demand_growth:
+        low: 78.3
+        mode: 93.3
+        high: 100.0
+        confidence: medium
+        justification: ~80% of enterprise RAG projects hit critical failures; retrieval (not the LLM) is the majority
+          root cause; every agent deployment inherits the problem. Vendor-sourced stats, directionally corroborated
+          across sources.
+        study_points: 14
+      regulatory_urgency:
+        low: 29.3
+        mode: 53.3
+        high: 71.3
+        confidence: low
+        justification: Data-governance duties exist in EU AI Act Art.10 and sectoral rules, but no statute names
+          'RAG quality'; EU high-risk deferral to Dec 2027 weakens near-term pull.
+        study_points: 8
+      customer_pain:
+        low: 85.3
+        mode: 93.3
+        high: 99.3
+        confidence: high
+        justification: 'Governed-vs-ungoverned retrieval accuracy gap (85-92% vs 45-60%, vendor-reported); Databricks
+          2026 telemetry: eval-tool users ship ~6x more systems to production.'
+        study_points: 14
+      willingness_to_pay:
+        low: 56.0
+        mode: 80.0
+        high: 98.0
+        confidence: low
+        justification: Budgets exist under data-platform/CDO lines; but no primary WTP interviews yet — widest open
+          question.
+        study_points: 12
+      competitive_whitespace:
+        low: 65.0
+        mode: 80.0
+        high: 92.0
+        confidence: medium
+        justification: Catalog vendors govern metadata, observability vendors trace calls; few audit RAG behavior
+          against a customer's real queries as a service. Whitespace is the service layer, not tooling.
+        study_points: 8
+      technical_feasibility:
+        low: 82.0
+        mode: 90.0
+        high: 96.0
+        confidence: high
+        justification: Directly buildable solo with Python/SQL/RAG + execution-based eval experience (Text-to-SQL
+          project, VerifAI).
+        study_points: 9
+      recurring_revenue:
+        low: 65.0
+        mode: 80.0
+        high: 92.0
+        confidence: medium
+        justification: Audits convert naturally to post-deployment monitoring retainers — the use case CHAI's failure
+          showed customers actually budget for.
+        study_points: 4
+      speed_to_revenue:
+        low: 65.0
+        mode: 80.0
+        high: 92.0
+        confidence: medium
+        justification: Fixed-scope 4-8 week engagements; needs 1-2 reference customers first.
+        study_points: 4
+      data_availability:
+        low: 92.0
+        mode: 100.0
+        high: 100.0
+        confidence: high
+        justification: Every engagement generates reusable eval templates and quality-rule libraries — proprietary
+          data flywheel.
+        study_points: 5
+      founder_market_fit:
+        low: 92.0
+        mode: 100.0
+        high: 100.0
+        confidence: high
+        justification: 15 yrs data governance/lineage/quality (Collibra, Oracle, EMC) + hands-on RAG/eval. Strongest
+          cell in the model.
+        study_points: 5
+  vendor_neutral_services:
+    label: Vendor-neutral AI assurance services
+    factors:
+      demand_growth:
+        low: 65.0
+        mode: 80.0
+        high: 92.0
+        confidence: medium
+        justification: Big Four all posting more AI-specialist than auditor roles; boutique assurance firms (BABL,
+          A-LIGN, Schellman) growing; mid-market underserved by both.
+        study_points: 12
+      regulatory_urgency:
+        low: 42.7
+        mode: 66.7
+        high: 84.7
+        confidence: low
+        justification: ISO 42001 certification demand + audit-evidence asks in RFPs/security questionnaires; softer
+          than a statutory deadline.
+        study_points: 10
+      customer_pain:
+        low: 71.7
+        mode: 86.7
+        high: 98.7
+        confidence: medium
+        justification: Only 14.4% of orgs ship agents with full security/IT approval (Gravitee 2026, n=919, vendor
+          survey; 14.4% corroborated by HiddenLayer); no internal capacity to close the gap.
+        study_points: 13
+      willingness_to_pay:
+        low: 56.0
+        mode: 80.0
+        high: 98.0
+        confidence: low
+        justification: Consulting rates benchmarkable; mid-market can pay $40-120K fixed-scope; unproven for THIS
+          specific offer.
+        study_points: 12
+      competitive_whitespace:
+        low: 65.0
+        mode: 80.0
+        high: 92.0
+        confidence: medium
+        justification: Big Four price out mid-market; boutiques are compliance-paper-heavy, not operationally technical.
+          Gap = technical assurance at mid-market price.
+        study_points: 8
+      technical_feasibility:
+        low: 82.0
+        mode: 90.0
+        high: 96.0
+        confidence: high
+        justification: Services business; her enterprise sales + consulting background IS the hard part solved.
+        study_points: 9
+      recurring_revenue:
+        low: 52.0
+        mode: 60.0
+        high: 66.0
+        confidence: high
+        justification: Services margins; recurring only via monitoring retainers — weaker than software.
+        study_points: 3
+      speed_to_revenue:
+        low: 92.0
+        mode: 100.0
+        high: 100.0
+        confidence: high
+        justification: Fastest path to first dollar of all 11 — sell from existing network.
+        study_points: 5
+      data_availability:
+        low: 65.0
+        mode: 80.0
+        high: 92.0
+        confidence: medium
+        justification: Engagement artifacts accumulate but are heterogeneous across clients.
+        study_points: 4
+      founder_market_fit:
+        low: 92.0
+        mode: 100.0
+        high: 100.0
+        confidence: high
+        justification: Enterprise sales + exec/technical bilingual communication is exactly the trust-sale skillset
+          assurance requires.
+        study_points: 5
+  agent_evaluation:
+    label: AI agent evaluation & testing (service-led)
+    factors:
+      demand_growth:
+        low: 78.3
+        mode: 93.3
+        high: 100.0
+        confidence: medium
+        justification: 'Gartner: 40% of enterprise apps embed agents by end-2026 (<5% in 2025); >40% of agentic
+          projects forecast cancelled by 2027 — cancellations are failed evaluations.'
+        study_points: 14
+      regulatory_urgency:
+        low: 36.0
+        mode: 60.0
+        high: 78.0
+        confidence: low
+        justification: EU Art.9/15 testing duties (now Dec 2027); US SR 26-2 explicitly carves agentic AI OUT of
+          model-risk scope — a guidance gap, not a mandate.
+        study_points: 9
+      customer_pain:
+        low: 78.3
+        mode: 93.3
+        high: 100.0
+        confidence: medium
+        justification: 'Databricks 2026 (20K+ org telemetry): eval-tool users move ~6x more systems to production;
+          88% of orgs report confirmed/suspected agent incidents (vendor survey).'
+        study_points: 14
+      willingness_to_pay:
+        low: 56.0
+        mode: 80.0
+        high: 98.0
+        confidence: low
+        justification: Braintrust $80M Series B, Galileo $45M B prove tooling budgets; services WTP at mid-market
+          unproven.
+        study_points: 12
+      competitive_whitespace:
+        low: 52.0
+        mode: 60.0
+        high: 66.0
+        confidence: high
+        justification: Tooling layer is crowded and funded (Braintrust, LangSmith, Galileo, Patronus, Arize). Whitespace
+          only in the harness-building SERVICE on top of these tools.
+        study_points: 6
+      technical_feasibility:
+        low: 72.0
+        mode: 80.0
+        high: 86.0
+        confidence: high
+        justification: Execution-based evaluation is literally her demonstrated skill; agent-trajectory eval is
+          a learnable extension.
+        study_points: 8
+      recurring_revenue:
+        low: 65.0
+        mode: 80.0
+        high: 92.0
+        confidence: medium
+        justification: Eval harnesses need continuous re-runs as models/prompts change — natural retainer.
+        study_points: 4
+      speed_to_revenue:
+        low: 65.0
+        mode: 80.0
+        high: 92.0
+        confidence: medium
+        justification: Sellable in first 90 days as part of the combined assurance offer.
+        study_points: 4
+      data_availability:
+        low: 65.0
+        mode: 80.0
+        high: 92.0
+        confidence: medium
+        justification: Eval suites accumulate per vertical; some client-confidentiality friction.
+        study_points: 4
+      founder_market_fit:
+        low: 92.0
+        mode: 100.0
+        high: 100.0
+        confidence: high
+        justification: Validated Text-to-SQL system with execution-based evaluation = direct proof of capability.
+        study_points: 5
+  multilingual_assurance:
+    label: English-Spanish multilingual assurance (wedge)
+    factors:
+      demand_growth:
+        low: 36.0
+        mode: 60.0
+        high: 78.0
+        confidence: low
+        justification: LatAm AI market ~$5.8B 2025 -> ~$34.6B 2034 proj. (IMARC, forecast not observation); but
+          no buyer has 'multilingual assurance' as a budget line yet — latent demand.
+        study_points: 9
+      regulatory_urgency:
+        low: 22.7
+        mode: 46.7
+        high: 64.7
+        confidence: low
+        justification: No regulation mandates cross-lingual behavioral equivalence; EU Art.50 transparency and LatAm
+          frameworks are language-neutral.
+        study_points: 7
+      customer_pain:
+        low: 51.7
+        mode: 66.7
+        high: 78.7
+        confidence: medium
+        justification: Spanish is ~2% of PaLM2 and ~0.1% of Llama-2 training corpora (arXiv); SESGO/La Leaderboard
+          2025 document eval gaps — pain is real but rarely measured by buyers.
+        study_points: 10
+      willingness_to_pay:
+        low: 3.0
+        mode: 53.3
+        high: 55.0
+        confidence: low
+        justification: Weakest WTP evidence of all 11 — no observed purchases of multilingual assurance as a line
+          item.
+        study_points: 8
+      competitive_whitespace:
+        low: 75.0
+        mode: 90.0
+        high: 100.0
+        confidence: medium
+        justification: No major eval vendor natively certifies cross-lingual behavioral equivalence. Genuinely open
+          — but open partly because demand is unproven.
+        study_points: 9
+      technical_feasibility:
+        low: 72.0
+        mode: 80.0
+        high: 86.0
+        confidence: high
+        justification: VerifAI (bilingual misinformation detection + evidence retrieval) is a working proof of capability.
+        study_points: 8
+      recurring_revenue:
+        low: 45.0
+        mode: 60.0
+        high: 72.0
+        confidence: medium
+        justification: Follows the parent engagement's model; no standalone recurrence.
+        study_points: 3
+      speed_to_revenue:
+        low: 65.0
+        mode: 80.0
+        high: 92.0
+        confidence: medium
+        justification: Instantly sellable as a differentiator inside niches 1-3; slow as a standalone.
+        study_points: 4
+      data_availability:
+        low: 65.0
+        mode: 80.0
+        high: 92.0
+        confidence: medium
+        justification: Bilingual test suites are buildable and proprietary; Spanish eval corpora scarce (that scarcity
+          is the moat AND the cost).
+        study_points: 4
+      founder_market_fit:
+        low: 92.0
+        mode: 100.0
+        high: 100.0
+        confidence: high
+        justification: Native bilingual + VerifAI + LatAm enterprise market knowledge — nobody else in the competitive
+          set has this stack.
+        study_points: 5
+  regulated_verticals:
+    label: Assurance for regulated verticals (FS/insurance/health)
+    factors:
+      demand_growth:
+        low: 71.7
+        mode: 86.7
+        high: 98.7
+        confidence: medium
+        justification: Regulated orgs deploy slower (58% vs 92% support-ops adoption) but must buy validation when
+          they do; insurer/audit pressure rising.
+        study_points: 13
+      regulatory_urgency:
+        low: 65.0
+        mode: 80.0
+        high: 92.0
+        confidence: medium
+        justification: 'Highest of all 11: SR 26-2/OCC 2026-13 (Apr 2026), state insurance AI bulletins, HIPAA-adjacent
+          scrutiny; still fragmented vs a single deadline.'
+        study_points: 12
+      customer_pain:
+        low: 71.7
+        mode: 86.7
+        high: 98.7
+        confidence: medium
+        justification: UK insurer spent 4 months remediating unlogged agent retrievals after audit (press-reported);
+          pre-deployment validation is a hard requirement in these verticals.
+        study_points: 13
+      willingness_to_pay:
+        low: 71.7
+        mode: 86.7
+        high: 98.7
+        confidence: medium
+        justification: 'Best payer profile: compliance budgets exist and are non-discretionary.'
+        study_points: 13
+      competitive_whitespace:
+        low: 45.0
+        mode: 60.0
+        high: 72.0
+        confidence: medium
+        justification: Big Four + IBM + Fiddler active at enterprise tier; mid-market regulated is the opening.
+        study_points: 6
+      technical_feasibility:
+        low: 45.0
+        mode: 60.0
+        high: 72.0
+        confidence: medium
+        justification: Needs vertical credibility she doesn't yet have (no health/FS operating history); partner
+          or advisory board required.
+        study_points: 6
+      recurring_revenue:
+        low: 65.0
+        mode: 80.0
+        high: 92.0
+        confidence: medium
+        justification: Regulated monitoring is sticky once installed.
+        study_points: 4
+      speed_to_revenue:
+        low: 52.0
+        mode: 60.0
+        high: 66.0
+        confidence: high
+        justification: Longest sales cycles of the top cluster; procurement + security review.
+        study_points: 3
+      data_availability:
+        low: 52.0
+        mode: 60.0
+        high: 66.0
+        confidence: high
+        justification: Client data heavily restricted (PHI/PII); slows the eval-template flywheel.
+        study_points: 3
+      founder_market_fit:
+        low: 72.0
+        mode: 80.0
+        high: 86.0
+        confidence: high
+        justification: Enterprise-sales-to-regulated-buyers experience yes; domain credential no. CHAI's healthcare-lab
+          failure is the cautionary case.
+        study_points: 4
+  midmarket_readiness:
+    label: AI readiness & implementation (mid-market)
+    factors:
+      demand_growth:
+        low: 71.7
+        mode: 86.7
+        high: 98.7
+        confidence: medium
+        justification: 'RAND: >80% of AI projects fail to deploy; mid-market lacks internal teams; large demand
+          but low differentiation.'
+        study_points: 13
+      regulatory_urgency:
+        low: 29.3
+        mode: 53.3
+        high: 71.3
+        confidence: low
+        justification: Readiness work is reg-adjacent at best.
+        study_points: 8
+      customer_pain:
+        low: 65.0
+        mode: 80.0
+        high: 92.0
+        confidence: medium
+        justification: Failed-deployment pain is universal; avg failed agent project ~$340K (single vendor estimate,
+          weak evidence).
+        study_points: 12
+      willingness_to_pay:
+        low: 42.7
+        mode: 66.7
+        high: 84.7
+        confidence: low
+        justification: Implementation budgets exist but are contested by every SI and agency on earth.
+        study_points: 10
+      competitive_whitespace:
+        low: 52.0
+        mode: 60.0
+        high: 66.0
+        confidence: high
+        justification: Most crowded services category — every consultancy claims it. Differentiation only via the
+          assurance angle.
+        study_points: 6
+      technical_feasibility:
+        low: 82.0
+        mode: 90.0
+        high: 96.0
+        confidence: high
+        justification: Fully within current capability.
+        study_points: 9
+      recurring_revenue:
+        low: 32.0
+        mode: 40.0
+        high: 46.0
+        confidence: high
+        justification: Project-based; little natural recurrence.
+        study_points: 2
+      speed_to_revenue:
+        low: 92.0
+        mode: 100.0
+        high: 100.0
+        confidence: high
+        justification: Fast close, small deals.
+        study_points: 5
+      data_availability:
+        low: 45.0
+        mode: 60.0
+        high: 72.0
+        confidence: medium
+        justification: Generic implementation work yields little proprietary data.
+        study_points: 3
+      founder_market_fit:
+        low: 92.0
+        mode: 100.0
+        high: 100.0
+        confidence: high
+        justification: Consulting + adoption background fits; but fit is shared with thousands of competitors.
+        study_points: 5
+  audit_evidence:
+    label: Regulatory & audit evidence for AI
+    factors:
+      demand_growth:
+        low: 58.3
+        mode: 73.3
+        high: 85.3
+        confidence: medium
+        justification: ISO 42001 uptake growing; GSA draft AI procurement clause (Mar 2026, suspended) signals direction;
+          demand builds toward Dec 2027 EU date.
+        study_points: 11
+      regulatory_urgency:
+        low: 30.0
+        mode: 73.3
+        high: 95.0
+        confidence: low
+        justification: 'Real but DEFERRED: the 16-month EU slip is the single biggest demand-timing hit in this
+          model; could re-accelerate on any enforcement action.'
+        study_points: 11
+      customer_pain:
+        low: 58.3
+        mode: 73.3
+        high: 85.3
+        confidence: medium
+        justification: Evidence requests arrive via RFPs/questionnaires today; pain is episodic, not continuous.
+        study_points: 11
+      willingness_to_pay:
+        low: 49.3
+        mode: 73.3
+        high: 91.3
+        confidence: low
+        justification: Compliance budgets pay for certainty; commodity pricing pressure from boutiques.
+        study_points: 11
+      competitive_whitespace:
+        low: 45.0
+        mode: 60.0
+        high: 72.0
+        confidence: medium
+        justification: Credo AI/Holistic own the platform layer; boutiques own cert-prep; gap is evidence GENERATION
+          from operational tests.
+        study_points: 6
+      technical_feasibility:
+        low: 55.0
+        mode: 70.0
+        high: 82.0
+        confidence: medium
+        justification: Needs framework fluency (NIST AI RMF, ISO 42001) — learnable, plus auditor partnership for
+          signing credibility.
+        study_points: 7
+      recurring_revenue:
+        low: 65.0
+        mode: 80.0
+        high: 92.0
+        confidence: medium
+        justification: Annual surveillance audits recur by design.
+        study_points: 4
+      speed_to_revenue:
+        low: 65.0
+        mode: 80.0
+        high: 92.0
+        confidence: medium
+        justification: Sellable once first framework mapping is templated.
+        study_points: 4
+      data_availability:
+        low: 45.0
+        mode: 60.0
+        high: 72.0
+        confidence: medium
+        justification: Evidence packs are client-specific; templates reusable, data not.
+        study_points: 3
+      founder_market_fit:
+        low: 72.0
+        mode: 80.0
+        high: 86.0
+        confidence: high
+        justification: 'Governance-framework fluency from Collibra years transfers; lacks audit credential (fixable:
+          ISO 42001 lead auditor course).'
+        study_points: 4
+  observability_traceability:
+    label: AI observability & decision traceability
+    factors:
+      demand_growth:
+        low: 71.7
+        mode: 86.7
+        high: 98.7
+        confidence: medium
+        justification: Every production agent needs tracing; category growth is real and funded.
+        study_points: 13
+      regulatory_urgency:
+        low: 36.0
+        mode: 60.0
+        high: 78.0
+        confidence: low
+        justification: EU Art.12 logging duties (deferred); audit-reconstruction failures (UK insurer case) show
+          latent pull.
+        study_points: 9
+      customer_pain:
+        low: 71.7
+        mode: 86.7
+        high: 98.7
+        confidence: medium
+        justification: Inability to reconstruct agent decisions is an audit-stopper; well-evidenced.
+        study_points: 13
+      willingness_to_pay:
+        low: 49.3
+        mode: 73.3
+        high: 91.3
+        confidence: low
+        justification: Proven at tooling layer (Arize, Braintrust valuations); services layer thinner.
+        study_points: 11
+      competitive_whitespace:
+        low: 32.0
+        mode: 40.0
+        high: 46.0
+        confidence: high
+        justification: 'Deep, funded incumbents: Braintrust ~$800M val., Arize, Fiddler, LangSmith, Langfuse OSS.
+          Build-on, don''t build.'
+        study_points: 4
+      technical_feasibility:
+        low: 52.0
+        mode: 60.0
+        high: 66.0
+        confidence: high
+        justification: Competing on tooling requires infra engineering she'd have to hire; using the tools inside
+          a service is easy.
+        study_points: 6
+      recurring_revenue:
+        low: 65.0
+        mode: 80.0
+        high: 92.0
+        confidence: medium
+        justification: SaaS-like if productized; retainer-like as service.
+        study_points: 4
+      speed_to_revenue:
+        low: 45.0
+        mode: 60.0
+        high: 72.0
+        confidence: medium
+        justification: 'As a product: slow, crowded. As service component: folded into niches 1-3.'
+        study_points: 3
+      data_availability:
+        low: 65.0
+        mode: 80.0
+        high: 92.0
+        confidence: medium
+        justification: Trace data is abundant but customer-owned.
+        study_points: 4
+      founder_market_fit:
+        low: 72.0
+        mode: 80.0
+        high: 86.0
+        confidence: high
+        justification: Adjacent (lineage ~ traceability conceptually) but not her demonstrated build area.
+        study_points: 4
+  runtime_enforcement:
+    label: Runtime policy enforcement & approval controls
+    factors:
+      demand_growth:
+        low: 78.3
+        mode: 93.3
+        high: 100.0
+        confidence: medium
+        justification: 'Where security capital is flooding: WitnessAI $58M (Jan 2026), Gartner ''guardian agents''
+          10-15% of agentic market by 2030 (forecast).'
+        study_points: 14
+      regulatory_urgency:
+        low: 29.3
+        mode: 53.3
+        high: 71.3
+        confidence: low
+        justification: Human-oversight duties (EU Art.14) deferred; buyer motive is security, not statute.
+        study_points: 8
+      customer_pain:
+        low: 71.7
+        mode: 86.7
+        high: 98.7
+        confidence: medium
+        justification: 88% of orgs report agent incidents (vendor survey); real-time control is the ask.
+        study_points: 13
+      willingness_to_pay:
+        low: 65.0
+        mode: 80.0
+        high: 92.0
+        confidence: medium
+        justification: CISO budgets are the deepest in enterprise; proven by funding and M&A exits (Lakera ~$300M,
+          Protect AI, Prompt Security).
+        study_points: 12
+      competitive_whitespace:
+        low: 32.0
+        mode: 40.0
+        high: 46.0
+        confidence: high
+        justification: Security-VC-saturated; consolidating into Palo Alto/CrowdStrike/SentinelOne/Check Point platforms.
+        study_points: 4
+      technical_feasibility:
+        low: 22.0
+        mode: 30.0
+        high: 36.0
+        confidence: high
+        justification: Latency-sensitive inline infrastructure + adversarial research bench — needs a security cofounder
+          and capital she doesn't have.
+        study_points: 3
+      recurring_revenue:
+        low: 92.0
+        mode: 100.0
+        high: 100.0
+        confidence: high
+        justification: Pure infrastructure SaaS — best recurrence profile of all 11.
+        study_points: 5
+      speed_to_revenue:
+        low: 32.0
+        mode: 40.0
+        high: 46.0
+        confidence: high
+        justification: Long enterprise security sales cycles + product build time.
+        study_points: 2
+      data_availability:
+        low: 45.0
+        mode: 60.0
+        high: 72.0
+        confidence: medium
+        justification: Attack/incident data hard to obtain pre-scale.
+        study_points: 3
+      founder_market_fit:
+        low: 32.0
+        mode: 40.0
+        high: 46.0
+        confidence: high
+        justification: 'Weakest fit: no security operating background.'
+        study_points: 2
+  agent_governance:
+    label: Agent governance & lifecycle management
+    factors:
+      demand_growth:
+        low: 65.0
+        mode: 80.0
+        high: 92.0
+        confidence: medium
+        justification: 'Enterprises will buy it — mostly from vendors already installed (Databricks 2026: governance-tool
+          users get 12x more projects to production).'
+        study_points: 12
+      regulatory_urgency:
+        low: 36.0
+        mode: 60.0
+        high: 78.0
+        confidence: low
+        justification: Governance duties exist but deferred; incumbents absorb the compliance story.
+        study_points: 9
+      customer_pain:
+        low: 58.3
+        mode: 73.3
+        high: 85.3
+        confidence: medium
+        justification: Sprawl is real; pain is diffuse and owned by platform teams.
+        study_points: 11
+      willingness_to_pay:
+        low: 58.3
+        mode: 73.3
+        high: 85.3
+        confidence: medium
+        justification: Budgets flow to IBM/ServiceNow/Microsoft line items already on the invoice.
+        study_points: 11
+      competitive_whitespace:
+        low: 12.0
+        mode: 20.0
+        high: 26.0
+        confidence: high
+        justification: 'Most captured category in the study: IBM watsonx.governance (Gartner MQ Leader 2026), ServiceNow
+          AI Control Tower, Databricks Unity, Microsoft Purview/Entra, Snowflake Cortex Gateway, Credo, Holistic.
+          Median independent governance startup valued ~$24M — the market''s own verdict.'
+        study_points: 2
+      technical_feasibility:
+        low: 32.0
+        mode: 40.0
+        high: 46.0
+        confidence: high
+        justification: Platform build vs incumbents with distribution = capital-intensive losing race.
+        study_points: 4
+      recurring_revenue:
+        low: 92.0
+        mode: 100.0
+        high: 100.0
+        confidence: high
+        justification: SaaS if it worked.
+        study_points: 5
+      speed_to_revenue:
+        low: 32.0
+        mode: 40.0
+        high: 46.0
+        confidence: high
+        justification: 'Platform sale against incumbents: slowest possible path.'
+        study_points: 2
+      data_availability:
+        low: 45.0
+        mode: 60.0
+        high: 72.0
+        confidence: medium
+        justification: Governance metadata is customer/vendor-locked.
+        study_points: 3
+      founder_market_fit:
+        low: 52.0
+        mode: 60.0
+        high: 66.0
+        confidence: high
+        justification: Her Collibra past helps her SELL INTO this category, not out-build it.
+        study_points: 3
+  agent_identity:
+    label: Agent identity, permissions & access control
+    factors:
+      demand_growth:
+        low: 71.7
+        mode: 86.7
+        high: 98.7
+        confidence: medium
+        justification: Every agent needs an identity; demand is structural.
+        study_points: 13
+      regulatory_urgency:
+        low: 29.3
+        mode: 53.3
+        high: 71.3
+        confidence: low
+        justification: Access-control duties fold into existing security/compliance regimes; nothing agent-specific
+          mandated.
+        study_points: 8
+      customer_pain:
+        low: 65.0
+        mode: 80.0
+        high: 92.0
+        confidence: medium
+        justification: Over-permissioned agents are a top incident source (vendor surveys).
+        study_points: 12
+      willingness_to_pay:
+        low: 65.0
+        mode: 80.0
+        high: 92.0
+        confidence: medium
+        justification: IAM budgets are large and established.
+        study_points: 12
+      competitive_whitespace:
+        low: 12.0
+        mode: 20.0
+        high: 26.0
+        confidence: high
+        justification: Okta for AI Agents GA 30 Apr 2026; Microsoft Entra Agent ID — the two IAM incumbents moved
+          first with full distribution.
+        study_points: 2
+      technical_feasibility:
+        low: 22.0
+        mode: 30.0
+        high: 36.0
+        confidence: high
+        justification: Identity infrastructure against Okta/Microsoft = non-starter for a solo non-security founder.
+        study_points: 3
+      recurring_revenue:
+        low: 92.0
+        mode: 100.0
+        high: 100.0
+        confidence: high
+        justification: Infrastructure SaaS.
+        study_points: 5
+      speed_to_revenue:
+        low: 32.0
+        mode: 40.0
+        high: 46.0
+        confidence: high
+        justification: See feasibility.
+        study_points: 2
+      data_availability:
+        low: 32.0
+        mode: 40.0
+        high: 46.0
+        confidence: high
+        justification: Identity data is the most locked-down data category in the enterprise.
+        study_points: 2
+      founder_market_fit:
+        low: 32.0
+        mode: 40.0
+        high: 46.0
+        confidence: high
+        justification: No IAM background.
+        study_points: 2

@@ -1,0 +1,12 @@
+P(row > col),Data-quality assurance for AI/RAG,Vendor-neutral AI assurance services,AI agent evaluation & testing (service,English-Spanish multilingual assurance,Assurance for regulated verticals (FS/,AI readiness & implementation (mid-mar,Regulatory & audit evidence for AI,AI observability & decision traceabili,Runtime policy enforcement & approval ,Agent governance & lifecycle managemen,"Agent identity, permissions & access c"
+Data-quality assurance for AI/RAG,,0.632,0.72,1.0,0.864,0.974,0.974,0.987,1.0,1.0,1.0
+Vendor-neutral AI assurance services,0.368,,0.591,0.997,0.766,0.925,0.933,0.961,0.999,1.0,1.0
+AI agent evaluation & testing (service,0.28,0.409,,0.994,0.693,0.895,0.908,0.942,0.998,1.0,1.0
+English-Spanish multilingual assurance,0.0,0.003,0.006,,0.02,0.106,0.202,0.198,0.504,0.746,0.807
+Assurance for regulated verticals (FS/,0.136,0.234,0.307,0.98,,0.783,0.821,0.869,0.99,0.999,1.0
+AI readiness & implementation (mid-mar,0.026,0.075,0.105,0.894,0.217,,0.591,0.635,0.919,0.986,0.993
+Regulatory & audit evidence for AI,0.026,0.067,0.092,0.798,0.179,0.409,,0.529,0.819,0.934,0.959
+AI observability & decision traceabili,0.013,0.039,0.058,0.802,0.131,0.365,0.471,,0.832,0.954,0.975
+Runtime policy enforcement & approval ,0.0,0.001,0.002,0.496,0.01,0.081,0.181,0.168,,0.784,0.85
+Agent governance & lifecycle managemen,0.0,0.0,0.0,0.254,0.001,0.014,0.066,0.046,0.216,,0.584
+"Agent identity, permissions & access c",0.0,0.0,0.0,0.193,0.0,0.007,0.041,0.025,0.15,0.416,

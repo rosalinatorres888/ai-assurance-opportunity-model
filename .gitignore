@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# macOS
+.DS_Store
+
+# Generated knowledge-graph index — regenerate with `graphify update .`
+graphify-out/
+
+# NOTE: outputs/ is deliberately NOT ignored. For a decision model the
+# results and the config that produced them are one artifact: a committed
+# summary.md is only meaningful next to the config.yaml it was run against.

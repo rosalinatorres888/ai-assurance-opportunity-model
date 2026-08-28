@@ -1,0 +1,12 @@
+niche,p_rank_1,p_top_3,median_rank,score_mean
+Data-quality assurance for AI/RAG,0.496,0.916,2,82.2
+Vendor-neutral AI assurance services,0.285,0.789,2,80.3
+AI agent evaluation & testing (service-led),0.167,0.7,3,79.1
+Assurance for regulated verticals (FS/insurance/health),0.043,0.394,4,76.5
+Regulatory & audit evidence for AI,0.005,0.08,6,70.9
+AI readiness & implementation (mid-market),0.003,0.083,6,72.4
+AI observability & decision traceability,0.001,0.037,6,70.4
+Runtime policy enforcement & approval controls,0.0,0.0,8,65.3
+English-Spanish multilingual assurance (wedge),0.0,0.0,8,65.2
+Agent governance & lifecycle management,0.0,0.0,10,61.5
+"Agent identity, permissions & access control",0.0,0.0,10,60.4

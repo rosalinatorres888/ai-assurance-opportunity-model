@@ -1,0 +1,21 @@
+niche,factor,priority_score,confidence,low,mode,high,what_interviews_must_establish
+Regulatory & audit evidence for AI,regulatory_urgency,9.75,low,30.0,73.3,95.0,Real but DEFERRED: the 16-month EU slip is the single biggest demand-timing hit in this model; could re-accelerate on any enforcement action.
+Data-quality assurance for AI/RAG,regulatory_urgency,6.3,low,29.3,53.3,71.3,"Data-governance duties exist in EU AI Act Art.10 and sectoral rules, but no statute names 'RAG quality'; EU high-risk deferral to Dec 2027 weakens near-term pull."
+Data-quality assurance for AI/RAG,willingness_to_pay,6.3,low,56.0,80.0,98.0,Budgets exist under data-platform/CDO lines; but no primary WTP interviews yet — widest open question.
+Vendor-neutral AI assurance services,regulatory_urgency,6.3,low,42.7,66.7,84.7,ISO 42001 certification demand + audit-evidence asks in RFPs/security questionnaires; softer than a statutory deadline.
+Vendor-neutral AI assurance services,willingness_to_pay,6.3,low,56.0,80.0,98.0,Consulting rates benchmarkable; mid-market can pay $40-120K fixed-scope; unproven for THIS specific offer.
+AI agent evaluation & testing (service-led),regulatory_urgency,6.3,low,36.0,60.0,78.0,"EU Art.9/15 testing duties (now Dec 2027); US SR 26-2 explicitly carves agentic AI OUT of model-risk scope — a guidance gap, not a mandate."
+AI agent evaluation & testing (service-led),willingness_to_pay,6.3,low,56.0,80.0,98.0,"Braintrust $80M Series B, Galileo $45M B prove tooling budgets; services WTP at mid-market unproven."
+Regulatory & audit evidence for AI,willingness_to_pay,6.3,low,49.3,73.3,91.3,Compliance budgets pay for certainty; commodity pricing pressure from boutiques.
+English-Spanish multilingual assurance (wedge),willingness_to_pay,2.73,low,3.0,53.3,55.0,Weakest WTP evidence of all 11 — no observed purchases of multilingual assurance as a line item.
+Vendor-neutral AI assurance services,demand_growth,2.228,medium,65.0,80.0,92.0,"Big Four all posting more AI-specialist than auditor roles; boutique assurance firms (BABL, A-LIGN, Schellman) growing; mid-market underserved by both."
+Vendor-neutral AI assurance services,customer_pain,2.228,medium,71.7,86.7,98.7,"Only 14.4% of orgs ship agents with full security/IT approval (Gravitee 2026, n=919, vendor survey; 14.4% corroborated by HiddenLayer); no internal capacity to close the gap."
+Assurance for regulated verticals (FS/insurance/health),demand_growth,2.228,medium,71.7,86.7,98.7,Regulated orgs deploy slower (58% vs 92% support-ops adoption) but must buy validation when they do; insurer/audit pressure rising.
+Assurance for regulated verticals (FS/insurance/health),regulatory_urgency,2.228,medium,65.0,80.0,92.0,"Highest of all 11: SR 26-2/OCC 2026-13 (Apr 2026), state insurance AI bulletins, HIPAA-adjacent scrutiny; still fragmented vs a single deadline."
+Assurance for regulated verticals (FS/insurance/health),customer_pain,2.228,medium,71.7,86.7,98.7,UK insurer spent 4 months remediating unlogged agent retrievals after audit (press-reported); pre-deployment validation is a hard requirement in these verticals.
+Assurance for regulated verticals (FS/insurance/health),willingness_to_pay,2.228,medium,71.7,86.7,98.7,Best payer profile: compliance budgets exist and are non-discretionary.
+Regulatory & audit evidence for AI,demand_growth,2.228,medium,58.3,73.3,85.3,"ISO 42001 uptake growing; GSA draft AI procurement clause (Mar 2026, suspended) signals direction; demand builds toward Dec 2027 EU date."
+Regulatory & audit evidence for AI,customer_pain,2.228,medium,58.3,73.3,85.3,"Evidence requests arrive via RFPs/questionnaires today; pain is episodic, not continuous."
+English-Spanish multilingual assurance (wedge),demand_growth,2.205,low,36.0,60.0,78.0,"LatAm AI market ~$5.8B 2025 -> ~$34.6B 2034 proj. (IMARC, forecast not observation); but no buyer has 'multilingual assurance' as a budget line yet — latent demand."
+English-Spanish multilingual assurance (wedge),regulatory_urgency,2.205,low,22.7,46.7,64.7,No regulation mandates cross-lingual behavioral equivalence; EU Art.50 transparency and LatAm frameworks are language-neutral.
+AI readiness & implementation (mid-market),regulatory_urgency,2.205,low,29.3,53.3,71.3,Readiness work is reg-adjacent at best.
