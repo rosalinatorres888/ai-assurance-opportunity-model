@@ -1,4 +1,41 @@
-# Enterprise AI Assurance Opportunity Model — v0.2.0
+# Enterprise AI Assurance Opportunity Model
+
+![sims](https://img.shields.io/badge/simulations-10,000-0B7285)
+![dist](https://img.shields.io/badge/Beta--PERT-λ%3D4-4581C3)
+![copula](https://img.shields.io/badge/within--niche_ρ-0.5_Gaussian_copula-9B8FD0)
+![repro](https://img.shields.io/badge/seed_42-byte--identical_rerun-22c55e)
+![version](https://img.shields.io/badge/version-0.2.0-6b7280)
+
+**A Monte Carlo decision model over 110 documented assumptions — and a record of
+the version where my own headline number got worse.**
+
+v0.1.0 drew all 110 (niche × factor) cells independently. Ten weighted
+independent factors average out, so the composite came back with a standard
+deviation of ~2.0 across inputs spanning 40 points. That precision was an
+artifact of the independence assumption, not of evidence.
+
+These are one analyst's judgements about one niche from one shared evidence
+base. A niche read optimistically is read optimistically across its factors.
+Adding a Gaussian copula (ρ=0.5) that correlates the *percentiles* — leaving
+every cell's low/mode/high marginal untouched — moved composite SD from
+**2.0 → 3.8** and the leader's P(#1) from **68% → 50%**.
+
+The leader does not change for any ρ in [0, 0.75]. Its margin does. `summary.md`
+prints the full sweep, and `ρ=0` reproduces v0.1.0 exactly.
+
+> Read P(#1) as *clear favourite*, not *settled*.
+
+**Reproducibility:** `python3 opportunity_model.py` re-runs all 10,000
+simulations and regenerates `outputs/` byte-identically from seed 42.
+
+```bash
+pip install -r requirements.txt
+python3 build_config.py      # assumptions → config.yaml
+python3 opportunity_model.py # config.yaml → outputs/
+```
+
+---
+
 
 Standalone Monte Carlo decision model over the Aug 2026 market study's
 opportunity scoring. **Layers 1 & 3 implemented; Layer 2 (Bayesian scenario
